@@ -159,7 +159,9 @@ defineExpose({ show });
       </template>
       <template v-else>
         <h3>{{ item.value }} <IconTrashFill v-if="itemExists" @click="closeModal(EditType.Delete)" /></h3>
-        <p><code>Type: {{ item.kind }}</code></p>
+        <p>
+          <code>Type: {{ item.kind }}</code>
+        </p>
         <p>{{ item.description }}</p>
 
         <p v-if="currentStyle === '$'"><em>The $-style (string.Template) has no formatting options.</em></p>
@@ -222,16 +224,16 @@ defineExpose({ show });
             </select>
           </label>
 
-          <label v-if="isNumeric" class="checkbox">
-            <input type="checkbox" v-model="form.zero" /> Zero-pad (0)
-          </label>
+          <label v-if="isNumeric" class="checkbox"> <input type="checkbox" v-model="form.zero" /> Zero-pad (0) </label>
 
           <label v-if="isNumeric" class="checkbox">
             <input type="checkbox" v-model="form.alt" /> Alternate form (#)
           </label>
         </div>
 
-        <p v-if="preview" class="preview"><code>{{ preview }}</code></p>
+        <p v-if="preview" class="preview">
+          <code>{{ preview }}</code>
+        </p>
       </template>
       <footer>
         <button class="secondary" @click="closeModal(EditType.Cancle)">Cancel</button>

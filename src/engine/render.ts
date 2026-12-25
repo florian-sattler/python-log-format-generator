@@ -28,12 +28,7 @@ function fieldValue(item: FormattedItem, record: LogRecord, datefmt?: string): u
 }
 
 /** Render one record into a preview string for the given style. */
-export function renderRecord(
-  items: FormattedItem[],
-  record: LogRecord,
-  style: Style = '%',
-  datefmt?: string,
-): string {
+export function renderRecord(items: FormattedItem[], record: LogRecord, style: Style = '%', datefmt?: string): string {
   return items
     .map((item) => {
       if (item.isText) return item.value;

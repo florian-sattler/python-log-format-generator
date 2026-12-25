@@ -120,8 +120,7 @@ export function formatBrace(value: unknown, kind: ValueKind, spec: FieldSpec): s
 
   // !r / !s / !a conversion: produce a string, then format it as a string.
   if (spec.convert) {
-    const s =
-      spec.convert === 's' ? pyStr(value, kind) : pyRepr(value, kind); // 'a' ~ repr for ASCII content
+    const s = spec.convert === 's' ? pyStr(value, kind) : pyRepr(value, kind); // 'a' ~ repr for ASCII content
     if (spec.conv && spec.conv !== 's') {
       throw new FormatValueError(`Unknown format code '${spec.conv}' after conversion`, 'ValueError');
     }

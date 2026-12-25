@@ -24,9 +24,7 @@ function percentField(item: FormattedItem): string {
 }
 
 function serializePercent(items: FormattedItem[]): string {
-  return items
-    .map((item) => (item.isText ? item.value.replace(/%/g, '%%') : percentField(item)))
-    .join('');
+  return items.map((item) => (item.isText ? item.value.replace(/%/g, '%%') : percentField(item))).join('');
 }
 
 function braceField(item: FormattedItem): string {
@@ -43,9 +41,7 @@ function serializeBrace(items: FormattedItem[]): string {
 
 function serializeTemplate(items: FormattedItem[]): string {
   // The braced form `${name}` is always safe regardless of following characters.
-  return items
-    .map((item) => (item.isText ? item.value.split('$').join('$$') : `\${${item.value}}`))
-    .join('');
+  return items.map((item) => (item.isText ? item.value.split('$').join('$$') : `\${${item.value}}`)).join('');
 }
 
 /** Serialize items into a format string of the given style. */
